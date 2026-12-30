@@ -732,6 +732,13 @@
 
       try {
         const res = await fetch(buildApiUrl({}));
+        if (res.status === 401) {
+          // Data murid perlu sesi. Kunci hanya jika sedang terbuka, supaya PIN
+          // yang sedang ditaip pada skrin log masuk tidak dikosongkan.
+          setStatusBar('', false);
+          if (gateKioskTerbuka) kunciKioskSebabSesiTamat();
+          return;
+        }
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data.status === 'Success') {

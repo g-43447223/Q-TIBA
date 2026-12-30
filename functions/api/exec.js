@@ -21,13 +21,15 @@ const READ_MAX_PER_IP = 60;      // bacaan awam / minit / IP
 const READ_WINDOW_MS = 60000;
 
 // Tindakan AWAM - tidak mengandungi data peribadi.
-// Data utama (tiada "action") juga awam: ia asas papan paparan ibu bapa.
+// "ringkasan" hanya memulangkan JUMLAH (lihat kiraRingkasan). Data utama (tiada
+// "action") mengandungi nama, kelas, gambar dan rekod setiap murid, jadi ia
+// WAJIB sesi staf. Jangan pindahkan "" ke dalam senarai ini.
 // "session" dan "login" TIDAK disenaraikan: ia dikendalikan oleh handler
 // khusus sebelum resolveTier, jadi tidak perlu lalu ke hulu.
-const PUBLIC_ACTIONS = new Set(["", "settings"]);
+const PUBLIC_ACTIONS = new Set(["ringkasan", "settings"]);
 
-// Tindakan STAF - skrin pintu dan imbasan scanner.
-const STAFF_ACTIONS = new Set(["gateLock"]);
+// Tindakan STAF - data penuh murid, skrin pintu dan imbasan scanner.
+const STAFF_ACTIONS = new Set(["", "gateLock"]);
 
 // Tindakan ADMIN - nota intervensi, tukar PIN, daftar admin.
 const ADMIN_ACTIONS = new Set(["intervensi", "saveIntervensi", "sejarahIntervensi", "changePin", "registerAdmin"]);
@@ -36,6 +38,11 @@ const ADMIN_ACTIONS = new Set(["intervensi", "saveIntervensi", "sejarahIntervens
 // scraper biasa. Penyerang yang diedarkan ke banyak isolate memerlukan
 // KV namespace (bukan sebahagian daripada skop ini).
 const rateBuckets = new Map();
+
+// Ringkasan awam disimpan sekejap supaya ramai ibu bapa serentak tidak
+// menyebabkan setiap seorang memuat keseluruhan Sheet.
+const SUMMARY_TTL_MS = 60000;
+let summaryCache = null;
 
 function jsonResponse(payload, status, extraHeaders) {
   return new Response(JSON.stringify(payload), {
@@ -182,7 +189,6 @@ function resolveTier(method, action) {
 
   if (method === "POST") {
     if (a === "login") return "public";
-    if (a === "") return "staff";            // rekod imbasan (scanner / pintu)
     if (STAFF_ACTIONS.has(a)) return "staff";
     if (ADMIN_ACTIONS.has(a)) return "admin";
     return "deny";
@@ -243,6 +249,47 @@ function stripApiKey(bodyText) {
   if (!parsed || typeof parsed !== "object") return bodyText;
   delete parsed.apiKey;
   return JSON.stringify(parsed);
+}
+
+// Tukar data penuh kepada jumlah sahaja. Medan disenaraikan satu per satu, jadi
+// medan baharu daripada Apps Script tidak boleh terbocor secara automatik.
+function kiraRingkasan(data) {
+  const murid = Array.isArray(data.muridList) ? data.muridList : [];
+  const rekod = Array.isArray(data.rekodList) ? data.rekodList : [];
+  const hariIni = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10); // waktu Malaysia
+  const kunci = (id) => String(id || "").trim().toUpperCase();
+  const lewat = (r) => String(r.status || "LEWAT").trim().toUpperCase() !== "HADIR" && r.punca !== "Tepat Masa";
+
+  const imbasHariIni = new Set();
+  const lewatHariIni = new Set();
+  let jumlahKes = 0;
+  for (const r of rekod) {
+    if (lewat(r)) jumlahKes++;
+    if (!String(r.tarikhMasa || "").startsWith(hariIni)) continue;
+    imbasHariIni.add(kunci(r.id));
+    if (lewat(r)) lewatHariIni.add(kunci(r.id));
+  }
+
+  return {
+    status: "Success",
+    totalSasaran: murid.length,
+    lewatHariIni: lewatHariIni.size,
+    takHadirHariIni: murid.filter((m) => !imbasHariIni.has(kunci(m.id))).length,
+    jumlahKes: jumlahKes,
+    bebasLewat: murid.filter((m) => !Number(m.kiraan)).length
+  };
+}
+
+async function ambilRingkasan(upstreamUrl, apiKey) {
+  if (summaryCache && Date.now() - summaryCache.masa < SUMMARY_TTL_MS) return summaryCache.isi;
+  const target = new URL(upstreamUrl);
+  target.searchParams.set("apiKey", apiKey);
+  const result = await callUpstream(target.toString(), "GET", null, UPSTREAM_RETRIES);
+  let data = null;
+  try { data = JSON.parse(result.text); } catch (err) { /* bukan JSON */ }
+  if (!data || data.status !== "Success") return null;
+  summaryCache = { masa: Date.now(), isi: kiraRingkasan(data) };
+  return summaryCache.isi;
 }
 
 export async function onRequest(context) {
@@ -355,7 +402,7 @@ export async function onRequest(context) {
     }
 
     // ---- PENENTUAN PERINGKAT ----------------------------------------------
-    const action = url.searchParams.get("action") || "";
+    const action = String(url.searchParams.get("action") || "").trim();
     const tier = resolveTier(method, action);
 
     if (tier === "deny") {
@@ -386,15 +433,27 @@ export async function onRequest(context) {
       }
     }
 
+    // ---- RINGKASAN AWAM ---------------------------------------------------
+    if (action === "ringkasan") {
+      const ringkasan = await ambilRingkasan(upstreamUrl, apiKey);
+      return ringkasan
+        ? jsonResponse(ringkasan)
+        : jsonResponse({ status: "Error", message: "Data belum tersedia. Cuba sebentar lagi." }, 502);
+    }
+
     // ---- TERUSKAN KE APPS SCRIPT -----------------------------------------
     const target = new URL(upstreamUrl);
     for (const [key, value] of url.searchParams) {
       // apiKey: disuntik sendiri di bawah.
       // token: mekanisme legasi dalam query string - sudah digantikan oleh
       // header X-QTIBA-Actor, dan URL bocor ke history/log/referrer.
-      if (key === "apiKey" || key === "token") continue;
+      // action: hanya nilai yang SUDAH disemak di atas boleh dihantar. Jika
+      // disalin dari URL, "?action=settings&action=intervensi" lulus sebagai
+      // awam tetapi Apps Script menerima "intervensi".
+      if (key === "apiKey" || key === "token" || key === "action") continue;
       target.searchParams.set(key, value);
     }
+    if (action !== "") target.searchParams.set("action", action);
     target.searchParams.set("apiKey", apiKey);
 
     // Untuk tindakan bertier, beritahu Apps Script siapa yang sedang acting.
@@ -430,12 +489,9 @@ export async function onRequest(context) {
       }
     });
   } catch (err) {
-    return jsonResponse(
-      {
-        status: "Error",
-        message: "Proxy gagal hubungi backend: " + (err && err.message ? err.message : String(err))
-      },
-      502
-    );
+    // Butiran ralat ke log sahaja (tanpa kunci): ia boleh mengandungi URL hulu.
+    const butiran = err && err.message ? err.message : String(err);
+    console.error("Q-TIBA proxy:", apiKey ? butiran.split(apiKey).join("***") : butiran);
+    return jsonResponse({ status: "Error", message: "Proxy gagal hubungi backend." }, 502);
   }
 }

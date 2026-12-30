@@ -135,108 +135,14 @@
       </div>
     </div>
 
-    <!-- HERO DISIPLIN -->
-    <div class="glass-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-amber-500 reveal">
-      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-        <div>
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-            <i class="fa-solid fa-trophy text-amber-500 text-lg"></i> Hero Disiplin & Peningkatan Prestasi
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Murid sasaran dengan rekod kehadiran paling cemerlang.</p>
-        </div>
-        <span class="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 px-2.5 py-0.5 rounded-full font-bold code-font">TOP RECORD</span>
-      </div>
-      <div id="hero-students-container" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-        <div class="col-span-full py-6 text-center text-slate-400 text-xs code-font">
-          <i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Memuatkan data hero...
-        </div>
-      </div>
-    </div>
-
-    <!-- WIDGET MURID TERAWAL HARI INI -->
-    <div class="glass-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-emerald-500">
-      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-        <div>
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-            <i class="fa-solid fa-bolt text-emerald-500 text-lg"></i> 🏆 Murid Terawal Hari Ini (&le; 7:21 AM)
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Senarai imbasan terawal mengikut susunan tiba (First Come, First Serve).</p>
-        </div>
-        <span id="early-count" class="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 px-3 py-1 rounded-full font-bold code-font">0 Orang</span>
-      </div>
-      <div id="early-student-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="col-span-full py-4 text-center text-slate-400 text-xs code-font">
-          Belum ada murid imbas sebelum 7:21 AM hari ini.
-        </div>
-      </div>
-    </div>
-
-    <!-- WIDGET MURID TAK HADIR HARI INI -->
-    <div class="glass-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-rose-500">
-      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-        <div>
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-            <i class="fa-solid fa-user-xmark text-rose-500 text-lg"></i> Murid Tak Hadir Hari Ini (Belum Imbas)
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Murid sasaran yang belum mengimbas QR Code hari ini.</p>
-        </div>
-        <span id="absent-count" class="text-xs bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 px-3 py-1 rounded-full font-bold code-font">0 Orang</span>
-      </div>
-      <div id="absent-student-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div class="col-span-full py-4 text-center text-slate-400 text-xs code-font">
-          Memuatkan data kehadiran...
-        </div>
-      </div>
-    </div>
-
-    <!-- KAD PENJEJAK SAHSIAH POSITIF (MINGGUAN) -->
-    <div class="glass-card rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-white/10">
-      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-award text-amber-500 text-lg"></i>
-          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wider">Penghargaan Sahsiah Mingguan (Bebas Lewat)</h3>
-        </div>
-        <span class="text-[10px] bg-emerald-500/10 text-emerald-500 px-2.5 py-0.5 rounded-full font-bold border border-emerald-500/20">Carta Minggu Ini</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="streak-container">
-        <!-- Senarai murid dipaparkan menerusi JS -->
-      </div>
-    </div>
-
-    <!-- JADUAL MURID LEWAT HARI INI (> 7:21 AM) -->
-    <div class="glass-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-amber-500">
-      <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
-        <div>
-          <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-2">
-            <i class="fa-solid fa-user-clock text-amber-500"></i> Rekod Kelewatan Hari Ini (> 7:21 AM)
-          </h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Senarai imbasan murid selepas waktu persekolahan bermula.</p>
-        </div>
-        <span class="text-xs bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 px-3 py-1 rounded-full font-bold code-font">HARI INI</span>
-      </div>
-
-      <div class="overflow-x-auto w-full">
-        <table class="w-full text-left text-xs sm:text-sm min-w-[600px]">
-          <thead>
-            <tr class="border-b border-slate-200/80 dark:border-slate-800 text-slate-400 font-semibold code-font text-xs">
-              <th class="pb-2.5 w-12">NO</th>
-              <th class="pb-2.5 sortable" onclick="sortTodayTable('id')">ID <i id="sort-icon-id" class="fa-solid fa-sort ml-1"></i></th>
-              <th class="pb-2.5 sortable" onclick="sortTodayTable('nama')">NAMA MURID <i id="sort-icon-nama" class="fa-solid fa-sort ml-1"></i></th>
-              <th class="pb-2.5 sortable" onclick="sortTodayTable('kelas')">KELAS <i id="sort-icon-kelas" class="fa-solid fa-sort ml-1"></i></th>
-              <th class="pb-2.5 text-center sortable" onclick="sortTodayTable('waktuHariIni')">MASA IMBAS <i id="sort-icon-waktuHariIni" class="fa-solid fa-sort-down ml-1 text-cyan-500"></i></th>
-              <th class="pb-2.5 text-right sortable" onclick="sortTodayTable('kiraan')">JUMLAH KES <i id="sort-icon-kiraan" class="fa-solid fa-sort ml-1"></i></th>
-            </tr>
-          </thead>
-          <tbody id="today-table-body" class="divide-y divide-slate-200/50 dark:divide-slate-800/60">
-            <tr>
-              <td colspan="6" class="py-8 text-center text-slate-400 code-font">
-                <i class="fa-solid fa-spinner fa-spin mr-2"></i> Memuatkan rekod...
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <!-- NOTIS PRIVASI -->
+    <div class="glass-card rounded-2xl p-4 sm:p-5 border-l-4 border-l-cyan-500 reveal">
+      <h3 class="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+        <i class="fa-solid fa-shield-halved text-cyan-500 text-lg"></i> Maklumat murid dilindungi
+      </h3>
+      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+        Halaman ini memaparkan jumlah keseluruhan sahaja. Untuk rekod kehadiran anak anda, sila hubungi guru kelas atau pejabat sekolah.
+      </p>
     </div>
 
     <!-- PASUKAN GURU INOVASI -->
@@ -304,7 +210,7 @@
         </div>
         <div>
           <h3 class="text-sm font-bold text-slate-900 dark:text-white">Pasang Aplikasi Q-TIBA</h3>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">Tambah ke Skrin Utama untuk semak kehadiran anak dengan pantas tanpa pelayar web.</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Tambah ke Skrin Utama untuk lihat ringkasan kehadiran sekolah dengan pantas.</p>
         </div>
       </div>
 
@@ -326,64 +232,6 @@
     </div>
   </div>
 
-  <!-- MODAL PROFIL MURID (paparan besar) -->
-  <div id="student-profile-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[90] flex items-center justify-center p-4 hidden">
-    <div class="glass-card w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-white/10 shadow-2xl relative text-slate-800 dark:text-white overflow-y-auto max-h-[90vh]">
-      <button onclick="closeStudentProfile()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg transition-colors z-10"><i class="fa-solid fa-xmark"></i></button>
-
-      <div class="flex flex-col items-center text-center">
-        <img id="sp-avatar" src="" alt="Avatar"
-             class="w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover border-4 border-cyan-400 ring-4 ring-cyan-400/20 bg-slate-200 dark:bg-slate-900 shadow-xl mb-3">
-        <h3 id="sp-nama" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-wide">Nama Murid</h3>
-        <p id="sp-kelas" class="text-xs sm:text-sm font-bold text-cyan-600 dark:text-cyan-400 code-font mt-1">Kelas</p>
-        <p id="sp-id" class="text-[11px] text-slate-400 code-font mt-0.5">NO. ID</p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3 mt-6">
-        <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 p-4 text-center">
-          <div id="sp-total" class="text-2xl sm:text-3xl font-black code-font text-rose-500">0</div>
-          <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide">Jumlah Kes Kelewatan</div>
-        </div>
-        <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 p-4 text-center">
-          <div id="sp-status" class="text-2xl sm:text-3xl font-black code-font text-emerald-500">TEPAT</div>
-          <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide">Status Hari Ini</div>
-        </div>
-        <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 p-4 text-center">
-          <div id="sp-minggu" class="text-2xl sm:text-3xl font-black code-font text-amber-500">0</div>
-          <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide">Kes Minggu Ini</div>
-        </div>
-        <div class="rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 p-4 text-center">
-          <div id="sp-bulan" class="text-2xl sm:text-3xl font-black code-font text-amber-500">0</div>
-          <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide">Kes Bulan Ini</div>
-        </div>
-      </div>
-
-      <div class="mt-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 p-4 text-xs space-y-2">
-        <div class="flex justify-between">
-          <span class="text-slate-500 dark:text-slate-400 font-bold">Masa Imbas Hari Ini</span>
-          <span id="sp-masa" class="font-bold code-font text-slate-800 dark:text-white">—</span>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-slate-500 dark:text-slate-400 font-bold">Punca Terakhir</span>
-          <span id="sp-punca" class="font-bold code-font text-slate-800 dark:text-white text-right">—</span>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-slate-500 dark:text-slate-400 font-bold">Tarikh Terakhir</span>
-          <span id="sp-tarikh" class="font-bold code-font text-slate-800 dark:text-white">—</span>
-        </div>
-      </div>
-
-      <div class="mt-4">
-        <h4 class="text-[11px] font-extrabold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-2">
-          <i class="fa-solid fa-clock-rotate-left mr-1.5 text-cyan-500"></i> Rekod Kelewatan Terkini
-        </h4>
-        <div id="sp-rekod" class="flex flex-col gap-2 max-h-48 overflow-y-auto pr-1">
-          <div class="text-center text-slate-400 code-font py-2 text-xs">Memuatkan...</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <footer class="w-full text-center text-[10px] sm:text-[11px] text-slate-500 code-font pt-4 pb-6 z-10">
     <div>Q-TIBA INNOVATION SYSTEM &copy; 2026 SK PULAU INDAH</div>
     <div>PORTAL IBU BAPA - HAK CIPTA TERPELIHARA.</div>
@@ -391,8 +239,6 @@
 
   <script src="config.js"></script>
   <script>
-    let globalMuridList = [];
-    let globalRekodList = [];
 
     // ===== UTILITI KESELAMATAN & KEMUDAHAN =====
 
@@ -403,30 +249,6 @@
       return `${API_URL}?${new URLSearchParams(p).toString()}`;
     }
 
-    // Elak XSS (#4): buang aksara yang boleh menjadi HTML/JS dalam innerHTML.
-    function escapeHtml(str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    // Elak XSS: hanya benarkan URL http/https untuk atribut src.
-    const IMG_FALLBACK = 'https://api.dicebear.com/7.x/bottts/svg?seed=';
-    function sanitizeUrl(url, seed) {
-      const raw = String(url == null ? '' : url).trim();
-      if (!raw) return IMG_FALLBACK + encodeURIComponent(seed || 'QTIBA');
-      if (/[\u0000-\u001f\u007f"'`<>\\]/.test(raw)) {
-        return IMG_FALLBACK + encodeURIComponent(seed || 'QTIBA');
-      }
-      if (!/^https?:\/\//i.test(raw)) {
-        return IMG_FALLBACK + encodeURIComponent(seed || 'QTIBA');
-      }
-      return raw;
-    }
-
     // Guna error listener capture supaya tiada inline onerror.
     document.addEventListener('error', (e) => {
       const img = e.target;
@@ -435,32 +257,11 @@
       if (fb && img.src !== fb) img.src = fb;
     }, true);
 
-    // Elak CSV injection (#4): neutralkan = + - @ dan petik semula bila perlu.
-    function sanitizeCsv(str) {
-      let s = String(str == null ? '' : str).replace(/"/g, "'");
-      if (/^[=+\-@]/.test(s)) {
-        s = "'" + s;
-      }
-      return s;
-    }
-
     // Tarikh hari ini dalam format yyyy-MM-dd.
     function getTodayDateStr() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
-
-    // Pulangkan rekod yang tarikhnya sama dengan tarikh diberi (default hari ini).
-    function getRekodUntukHari(dateStr) {
-      const targetDate = dateStr || getTodayDateStr();
-      return (globalRekodList || []).filter(r => {
-        const t = String(r.tarikhMasa || '');
-        return t.startsWith(targetDate);
-      });
-    }
-
-    let todaySortCol = 'waktuHariIni';
-    let todaySortAsc = false;
 
     // SETUP TEACHER TEMPLATE
     const teacherTemplate = document.getElementById('teacher-team-template')?.content;
@@ -539,118 +340,6 @@
       });
     }
 
-    // Paparkan profil murid dalam modal besar (klik pada nama/ranking).
-    function showStudentProfile(idMurid) {
-      const m = globalMuridList.find(x => String(x.id) === String(idMurid));
-      const modal = document.getElementById('student-profile-modal');
-      if (!modal) return;
-      if (!m) {
-        closeStudentProfile();
-        return;
-      }
-
-      const avatarUrl = (m.urlGambar && m.urlGambar !== '')
-        ? m.urlGambar
-        : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(m.id || m.nama)}`;
-
-      setElementText('sp-nama', m.nama || 'Tanpa Nama');
-      setElementText('sp-kelas', m.kelas || 'Tiada Kelas');
-      setElementText('sp-id', 'NO. ID: ' + (m.id || '—'));
-      setElementText('sp-total', (m.kiraan || 0) + ' Kes');
-      setElementText('sp-minggu', (m.kesMingguIni || 0) + ' Kes');
-      setElementText('sp-bulan', (m.kesBulanIni || 0) + ' Kes');
-
-      const avatar = document.getElementById('sp-avatar');
-      if (avatar) {
-        avatar.setAttribute('data-img-fallback', IMG_FALLBACK + encodeURIComponent(m.id || 'QTIBA'));
-        avatar.src = sanitizeUrl(avatarUrl, m.id);
-      }
-
-      // Tentukan status HARI INI berdasarkan rekod sebenar (bukan punca lama).
-      const today = getTodayDateStr();
-      const todayRecs = (globalRekodList || []).filter(r =>
-        String(r.id || '') === String(idMurid) &&
-        String(r.tarikhMasa || '').startsWith(today)
-      );
-
-      let statusText = 'TAK HADIR';
-      let statusColor = 'text-rose-500';
-      let masa = '—';
-      let punca = m.punca || '—';
-      let tarikh = m.tarikhLewat || '—';
-
-      if (todayRecs.length > 0) {
-        const rec = todayRecs[0];
-        const tmStr = String(rec.tarikhMasa || '');
-        const timeOnly = tmStr.includes(' ') ? tmStr.split(' ')[1] : '';
-        masa = timeOnly || rec.waktuHariIni || '—';
-        punca = rec.punca || '—';
-        tarikh = today;
-        const mm = (timeOnly || '00:00:00').match(/(\d{1,2}):(\d{2})/);
-        const isLate = mm
-          ? (+mm[1] * 60 + +mm[2]) >= CUTOFF_MIN
-          : (String(rec.status || '').toUpperCase() === 'LEWAT');
-        statusText = isLate ? 'LEWAT' : 'TEPAT';
-      } else if (m.waktuHariIni && m.waktuHariIni.trim() !== '') {
-        // Imbas hari ini (fallback server)
-        masa = m.waktuHariIni;
-        tarikh = today || tarikh;
-        let isLate = false;
-        const mm = masa.match(/(\d{1,2}):(\d{2})/);
-        if (mm) { const h = +mm[1], mi = +mm[2]; isLate = (h * 60 + mi) >= CUTOFF_MIN; }
-        statusText = isLate ? 'LEWAT' : 'TEPAT';
-      }
-
-      const statusEl = document.getElementById('sp-status');
-      if (statusEl) {
-        statusEl.textContent = statusText;
-        statusEl.className = 'text-2xl sm:text-3xl font-black code-font ' + statusColor;
-      }
-
-      setElementText('sp-masa', masa);
-      setElementText('sp-punca', punca);
-      setElementText('sp-tarikh', tarikh);
-
-      renderStudentRekod(idMurid);
-
-      modal.classList.remove('hidden');
-    }
-
-    // Senarai rekod kelewatan terkini murid (untuk profil).
-    function renderStudentRekod(idMurid) {
-      const el = document.getElementById('sp-rekod');
-      if (!el) return;
-      const recs = (globalRekodList || [])
-        .filter(r => String(r.id || '') === String(idMurid))
-        .sort((a, b) => String(b.tarikhMasa || '').localeCompare(String(a.tarikhMasa || '')))
-        .slice(0, 10);
-
-      if (recs.length === 0) {
-        el.innerHTML = `<div class="text-center text-emerald-500 code-font py-2 text-xs"><i class="fa-solid fa-circle-check mr-1"></i> Tiada rekod kelewatan.</div>`;
-        return;
-      }
-
-      el.innerHTML = recs.map(r => {
-        const tm = String(r.tarikhMasa || '');
-        const dateOnly = tm.slice(0, 10);
-        const timeOnly = tm.includes(' ') ? tm.split(' ')[1] : '';
-        const mm = timeOnly.match(/(\d{1,2}):(\d{2})/);
-        const isLate = mm ? (+mm[1] * 60 + +mm[2]) >= CUTOFF_MIN : (String(r.status || '').toUpperCase() === 'LEWAT');
-        const warna = isLate ? 'text-rose-500 border-rose-500/30 bg-rose-500/10' : 'text-emerald-500 border-emerald-500/30 bg-emerald-500/10';
-        return `
-          <div class="flex items-center justify-between p-2 rounded-xl border ${warna}">
-            <span class="text-[11px] font-bold code-font">${escapeHtml(dateOnly)}</span>
-            <span class="text-[10px] text-slate-500 dark:text-slate-400 code-font">${escapeHtml(r.punca || '—')}</span>
-            <span class="text-[10px] font-black code-font">${timeOnly || '—'}</span>
-          </div>`;
-      }).join('');
-    }
-
-    function closeStudentProfile() {
-      const modal = document.getElementById('student-profile-modal');
-      if (modal) modal.classList.add('hidden');
-    }
-
     function updateSyncStatus(text, colorClass) {
       const syncStatus = document.getElementById('sync-status');
       const syncDot = document.getElementById('sync-dot');
@@ -661,216 +350,6 @@
       if (syncDot) {
         syncDot.className = `w-2.5 h-2.5 rounded-full ${colorClass.includes('emerald') ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`;
       }
-    }
-
-    // RENDER SENARAI MURID TERAWAL
-    function renderEarlyStudents(dataList) {
-      const earlyListEl = document.getElementById('early-student-list');
-      const countEl = document.getElementById('early-count');
-      if (!earlyListEl || !countEl) return;
-
-      const listToFilter = dataList || globalRekodList || [];
-
-      const now = new Date();
-      const year = now.getFullYear();
-      const month = String(now.getMonth() + 1).padStart(2, '0');
-      const day = String(now.getDate()).padStart(2, '0');
-      const todayStr = `${year}-${month}-${day}`;
-
-      const earlyStudents = listToFilter.filter(item => {
-        const timeStr = item.waktuHariIni || item.masa || item.tarikhMasa || '';
-        if (!timeStr || timeStr.trim() === '' || timeStr === 'N/A') return false;
-
-        if (timeStr.includes('-')) {
-          const datePart = timeStr.split(' ')[0];
-          if (datePart !== todayStr) return false;
-        }
-
-        const match = timeStr.match(/(\d{1,2}):(\d{2})/);
-        if (match) {
-          const hours = parseInt(match[1], 10);
-          const minutes = parseInt(match[2], 10);
-          return (hours * 60 + minutes) < CUTOFF_MIN;
-        }
-
-        return false;
-      });
-
-      const enrichedStudents = earlyStudents.map(item => {
-        const matchedMurid = globalMuridList.find(m => String(m.id) === String(item.id)) || {};
-        return {
-          ...item,
-          nama: item.nama || matchedMurid.nama || `Murid (${item.id || 'Tanpa ID'})`,
-          kelas: item.kelas || matchedMurid.kelas || 'Tiada Kelas',
-          urlGambar: item.urlGambar || matchedMurid.urlGambar || ''
-        };
-      });
-
-      countEl.innerText = `${enrichedStudents.length} Orang`;
-
-      if (enrichedStudents.length === 0) {
-        earlyListEl.innerHTML = `<div class="col-span-full py-4 text-center text-slate-400 text-xs code-font">Belum ada murid imbas sebelum 7:21 AM hari ini.</div>`;
-        return;
-      }
-
-      enrichedStudents.sort((a, b) => {
-        const timeA = a.waktuHariIni || a.masa || a.tarikhMasa || '';
-        const timeB = b.waktuHariIni || b.masa || b.tarikhMasa || '';
-        const matchA = timeA.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
-        const matchB = timeB.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
-        if (!matchA && !matchB) return (a.nama || '').localeCompare(b.nama || '');
-        if (!matchA) return 1;
-        if (!matchB) return -1;
-        const minsA = parseInt(matchA[1], 10) * 60 + parseInt(matchA[2], 10) + (matchA[3] ? parseInt(matchA[3], 10) / 60 : 0);
-        const minsB = parseInt(matchB[1], 10) * 60 + parseInt(matchB[2], 10) + (matchB[3] ? parseInt(matchB[3], 10) / 60 : 0);
-        if (minsA !== minsB) return minsA - minsB;
-        return (a.nama || '').localeCompare(b.nama || '');
-      });
-
-      earlyListEl.innerHTML = '';
-      enrichedStudents.forEach((item, index) => {
-        let rankBadge = `<span class="text-[10px] font-bold text-slate-400 code-font">#${index + 1}</span>`;
-        if (index === 0) rankBadge = `<span class="text-xs font-bold text-amber-500">🥇 #1</span>`;
-        else if (index === 1) rankBadge = `<span class="text-xs font-bold text-slate-400">🥈 #2</span>`;
-        else if (index === 2) rankBadge = `<span class="text-xs font-bold text-amber-700">🥉 #3</span>`;
-
-        const userImg = (item.urlGambar && item.urlGambar !== '') 
-          ? item.urlGambar 
-          : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(item.id || item.nama)}`;
-
-        let timeDisplay = item.waktuHariIni || item.masa || item.tarikhMasa || '< 7:21 AM';
-        if (timeDisplay.includes(' ')) {
-          timeDisplay = timeDisplay.split(' ')[1];
-        }
-
-        earlyListEl.innerHTML += `
-          <div data-murid-id="${encodeURIComponent(item.id || '')}" onclick="showStudentProfile(decodeURIComponent(this.dataset.muridId))" class="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center justify-between gap-3 shadow-sm hover:scale-[1.02] transition-transform cursor-pointer">
-            <div class="flex items-center gap-3 overflow-hidden min-w-0">
-              <img src="${escapeHtml(sanitizeUrl(userImg, item.id))}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover bg-slate-200 dark:bg-slate-800 border-2 border-emerald-500 ring-2 ring-emerald-500/20 flex-shrink-0 shadow-sm" data-img-fallback="${IMG_FALLBACK}${encodeURIComponent(item.id || 'QTIBA')}">
-              <div class="truncate min-w-0">
-                <h4 class="font-extrabold text-slate-900 dark:text-white truncate text-xs sm:text-sm tracking-wide leading-snug">${escapeHtml(item.nama)}</h4>
-                <p class="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 code-font mt-0.5 truncate">${escapeHtml(item.kelas)}</p>
-              </div>
-            </div>
-            <div class="flex flex-col items-end gap-1 flex-shrink-0">
-              <span class="text-[10px] sm:text-[11px] font-bold text-emerald-600 dark:text-emerald-400 code-font bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full whitespace-nowrap">${timeDisplay}</span>
-              ${rankBadge}
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function sortTodayTable(columnKey) {
-      if (todaySortCol === columnKey) {
-        todaySortAsc = !todaySortAsc;
-      } else {
-        todaySortCol = columnKey;
-        todaySortAsc = true;
-      }
-
-      ['id', 'nama', 'kelas', 'waktuHariIni', 'kiraan'].forEach(col => {
-        const icon = document.getElementById(`sort-icon-${col}`);
-        if (icon) {
-          if (col === todaySortCol) {
-            icon.className = todaySortAsc ? "fa-solid fa-sort-up ml-1 text-cyan-500" : "fa-solid fa-sort-down ml-1 text-cyan-500";
-          } else {
-            icon.className = "fa-solid fa-sort ml-1 opacity-40";
-          }
-        }
-      });
-
-      renderTodayTable();
-    }
-
-    function getLewatHariIniList() {
-      const records = getRekodUntukHari();
-      const map = new Map();
-      records.forEach(r => {
-        const st = String(r.status || 'LEWAT').trim().toUpperCase();
-        if (st === 'HADIR' || r.punca === 'Tepat Masa') return;
-        const key = r.id || r.nama;
-        if (!map.has(key)) {
-          const murid = globalMuridList.find(m => String(m.id) === String(r.id)) || {};
-          map.set(key, {
-            id: r.id || r.nama,
-            nama: r.nama || murid.nama || 'Tanpa Nama',
-            kelas: r.kelas || murid.kelas || 'N/A',
-            urlGambar: murid.urlGambar || '',
-            waktuHariIni: String(r.tarikhMasa || '').split(' ')[1] || r.waktuHariIni || '',
-            punca: r.punca || 'Kelewatan',
-            kiraan: murid.kiraan || 0
-          });
-        }
-      });
-
-      const todayStr = getTodayDateStr();
-      if (getRekodUntukHari(todayStr).length === 0 && map.size === 0) {
-        (globalMuridList || []).forEach(m => {
-          if (!m.lewatHariIni || m.punca === "Tepat Masa" || m.status === "HADIR") return;
-          map.set(m.id, {
-            id: m.id,
-            nama: m.nama,
-            kelas: m.kelas,
-            urlGambar: m.urlGambar || '',
-            waktuHariIni: m.waktuHariIni || '',
-            punca: m.punca || 'Kelewatan',
-            kiraan: m.kiraan || 0
-          });
-        });
-      }
-      return Array.from(map.values());
-    }
-
-    function renderTodayTable() {
-      const todayTableBody = document.getElementById('today-table-body');
-      if (!todayTableBody) return;
-
-      let list = getLewatHariIniList();
-
-      if (list.length === 0) {
-        todayTableBody.innerHTML = `
-          <tr>
-            <td colspan="6" class="py-8 text-center text-emerald-600 dark:text-emerald-400 code-font">
-              <i class="fa-solid fa-circle-check text-base mr-2"></i> Tiada kelewatan murid direkodkan hari ini!
-            </td>
-          </tr>`;
-        return;
-      }
-
-      list.sort((a, b) => {
-        let valA = a[todaySortCol] ?? '';
-        let valB = b[todaySortCol] ?? '';
-
-        if (typeof valA === 'string') valA = valA.toLowerCase();
-        if (typeof valB === 'string') valB = valB.toLowerCase();
-
-        if (valA < valB) return todaySortAsc ? -1 : 1;
-        if (valA > valB) return todaySortAsc ? 1 : -1;
-        return 0;
-      });
-
-      todayTableBody.innerHTML = '';
-      list.forEach((m, idx) => {
-        const userImg = (m.urlGambar && m.urlGambar !== '') 
-          ? m.urlGambar 
-          : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(m.id || m.nama)}`;
-
-        todayTableBody.innerHTML += `
-          <tr class="hover:bg-slate-500/5 transition-colors">
-            <td class="py-3 code-font">${idx + 1}</td>
-            <td class="py-3 text-slate-500 dark:text-slate-400 code-font">${escapeHtml(m.id)}</td>
-            <td class="py-3 font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5 min-w-0 cursor-pointer" data-murid-id="${encodeURIComponent(m.id || '')}" onclick="showStudentProfile(decodeURIComponent(this.dataset.muridId))">
-              <img src="${escapeHtml(sanitizeUrl(userImg, m.id))}" 
-                   class="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-amber-500/50 bg-slate-200 dark:bg-slate-800 shadow-sm flex-shrink-0" 
-                   data-img-fallback="${IMG_FALLBACK}${encodeURIComponent(m.id || 'QTIBA')}">
-              <span class="text-xs sm:text-sm tracking-wide truncate">${escapeHtml(m.nama)}</span>
-            </td>
-            <td class="py-3 text-slate-500 dark:text-slate-400 code-font">${escapeHtml(m.kelas)}</td>
-            <td class="py-3 text-center text-amber-600 dark:text-amber-400 font-bold code-font">${escapeHtml(m.waktuHariIni || 'Terrekod')}</td>
-            <td class="py-3 text-right font-bold code-font text-slate-700 dark:text-slate-300">${m.kiraan} Kes</td>
-          </tr>`;
-      });
     }
 
     // ===== HARI CUTI SEKOLAH =====
@@ -906,7 +385,6 @@
     let parHujungMingguServer = null;
     let parCutiServerTarikh = [];
     let parCutiServerJulat = [];
-    let CUTOFF_MIN = 7 * 60 + 21; // default 07:21
 
     // Muat senarai cuti dari backend (action=settings). Tak batal jika gagal.
     async function muatKonfigurasiCuti() {
@@ -915,7 +393,6 @@
         const res = await fetch(buildApiUrl({ action: 'settings' }));
         const data = await res.json();
         if (!data || data.status !== 'Success') return;
-        if (typeof data.cutoffMin === 'number' && data.cutoffMin >= 0) CUTOFF_MIN = data.cutoffMin;
         if (Array.isArray(data.hujungMinggu) && data.hujungMinggu.length > 0) {
           parHujungMingguServer = data.hujungMinggu;
         }
@@ -977,340 +454,40 @@
       banner.classList.add('flex');
     }
 
-    function renderAbsentStudents() {
-      const absentList = document.getElementById('absent-student-list');
-      const absentCount = document.getElementById('absent-count');
-      if (!absentList) return;
-
-      // Jika hari ini cuti, papar mesej cuti (bukan senarai tak hadir).
-      const cutiTodayStr = getTodayDateStr();
-      if (isTarikhCuti(cutiTodayStr)) {
-        const namaCuti = getNamaCuti(cutiTodayStr);
-        if (absentCount) absentCount.textContent = '0 Orang';
-        absentList.innerHTML = `
-          <div class="col-span-full py-4 text-center text-amber-600 dark:text-amber-400 text-xs code-font">
-            <i class="fa-solid fa-face-smile-beam text-base mr-2"></i> ${escapeHtml(namaCuti || 'Hari Cuti')} hari ini — tiada sesi imbasan kehadiran. Murid tidak dikira tak hadir pada hari cuti.
-          </div>`;
-        return;
-      }
-
-      const scannedIds = new Set();
-
-      // Hanya rekod HARI INI sahaja (konsisten dengan paparan index).
-      getRekodUntukHari().forEach(r => {
-        if (r.id) scannedIds.add(r.id.trim().toUpperCase());
-      });
-
-      // Fallback: field server untuk hari ini (ditset oleh backend pada rekod hari ini).
-      const todayStr = getTodayDateStr();
-      const todayRecords = getRekodUntukHari(todayStr);
-      if (scannedIds.size === 0 && todayRecords.length === 0) {
-        globalMuridList.forEach(m => {
-          if (m.lewatHariIni || (m.waktuHariIni && m.waktuHariIni.trim() !== '')) {
-            scannedIds.add(m.id.trim().toUpperCase());
-          }
-        });
-      }
-
-      const absentMurid = globalMuridList.filter(m => !scannedIds.has(m.id.trim().toUpperCase()));
-
-      if (absentCount) absentCount.textContent = `${absentMurid.length} Orang`;
-
-      if (absentMurid.length === 0) {
-        absentList.innerHTML = `
-          <div class="col-span-full py-4 text-center text-emerald-600 dark:text-emerald-400 text-xs code-font">
-            <i class="fa-solid fa-circle-check text-base mr-2"></i> Semua murid sasaran telah mengimbas hari ini!
-          </div>`;
-        return;
-      }
-
-      absentList.innerHTML = '';
-      absentMurid.forEach(m => {
-        const avatarUrl = (m.urlGambar && m.urlGambar !== "")
-          ? m.urlGambar
-          : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(m.id || m.nama)}`;
-
-        absentList.innerHTML += `
-          <div data-murid-id="${encodeURIComponent(m.id || '')}" onclick="showStudentProfile(decodeURIComponent(this.dataset.muridId))" class="p-3 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 flex items-center gap-3 shadow-sm hover:scale-[1.02] transition-transform cursor-pointer">
-            <img src="${escapeHtml(sanitizeUrl(avatarUrl, m.id))}" 
-                 alt="${escapeHtml(m.nama)}" 
-                 class="w-10 h-10 rounded-full object-cover border-2 border-rose-300 dark:border-rose-700 bg-slate-200 dark:bg-slate-800 flex-shrink-0"
-                 data-img-fallback="${IMG_FALLBACK}${encodeURIComponent(m.id || 'QTIBA')}">
-            <div class="min-w-0 flex-1">
-              <p class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(m.nama)}</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 code-font font-semibold">${escapeHtml(m.kelas)}</p>
-            </div>
-            <span class="text-[10px] bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 px-2 py-0.5 rounded-full font-bold code-font whitespace-nowrap flex-shrink-0">
-              <i class="fa-solid fa-ban mr-1"></i>TAK HADIR
-            </span>
-          </div>`;
-      });
-    }
-
-    // Kira skor disiplin murid daripada rekod:
-    //   hadir  = bilangan hari berbeza murid hadir (ada rekod)
-    //   tepat  = bilangan hari murid hadir TEPAT WAKTU (sebelum cutoff)
-    //   purata = purata masa tiba (minit) — lebih awal lebih tinggi ranking
-    // Pilihan opt.mingguIni = TRUE hanya mengambil rekod dalam minggu semasa.
-    function kiraSkorHadir(rekodList, opt) {
-      opt = opt || {};
-      const skor = {};
-      (rekodList || []).forEach(r => {
-        if (!r || !r.id) return;
-        const id = String(r.id).trim().toUpperCase();
-        const day = String(r.tarikhMasa || '').slice(0, 10);
-        if (!day) return;
-        if (opt.mingguIni) {
-          const t = new Date(String(r.tarikhMasa || '').replace(' ', 'T'));
-          if (isNaN(t.getTime())) return;
-          const startWeek = new Date(t);
-          startWeek.setHours(0, 0, 0, 0);
-          const dow = (startWeek.getDay() + 6) % 7;
-          startWeek.setDate(startWeek.getDate() - dow);
-          const endWeek = new Date(startWeek);
-          endWeek.setDate(startWeek.getDate() + 6);
-          endWeek.setHours(23, 59, 59, 999);
-          if (t.getTime() < startWeek.getTime() || t.getTime() > endWeek.getTime()) return;
-        }
-        if (!skor[id]) skor[id] = { hariHadir: new Set(), hariTepat: new Set(), times: [] };
-        const s = skor[id];
-        s.hariHadir.add(day);
-        const st = String(r.status || 'LEWAT').trim().toUpperCase();
-        let isTepat = (st === 'HADIR') || (r.punca === 'Tepat Masa');
-        if (!isTepat) {
-          const tm = String(r.tarikhMasa || '').match(/(\d{1,2}):(\d{2})/);
-          if (tm) {
-            const mins = parseInt(tm[1], 10) * 60 + parseInt(tm[2], 10);
-            if (mins < CUTOFF_MIN) isTepat = true;
-          }
-        }
-        if (isTepat) s.hariTepat.add(day);
-        const tm2 = String(r.tarikhMasa || '').match(/(\d{1,2}):(\d{2})/);
-        if (tm2) s.times.push(parseInt(tm2[1], 10) * 60 + parseInt(tm2[2], 10));
-      });
-      const out = {};
-      Object.keys(skor).forEach(id => {
-        const s = skor[id];
-        out[id] = {
-          hadir: s.hariHadir.size,
-          tepat: s.hariTepat.size,
-          purata: s.times.length > 0 ? s.times.reduce((a, b) => a + b, 0) / s.times.length : null
-        };
-      });
-      return out;
-    }
-
-    // Bandingkan dua murid untuk ranking disiplin:
-    // (1) lebih banyak hari hadir, (2) lebih banyak hari tepat waktu,
-    // (3) purata masa tiba lebih awal.
-    function bandingSkor(a, b, sa, sb) {
-      if (sb.hadir !== sa.hadir) return sb.hadir - sa.hadir;
-      if (sb.tepat !== sa.tepat) return sb.tepat - sa.tepat;
-      if (sa.purata !== null && sb.purata !== null && sa.purata !== sb.purata) return sa.purata - sb.purata;
-      if (sa.purata === null && sb.purata !== null) return 1;
-      if (sa.purata !== null && sb.purata === null) return -1;
-      return (a.nama || '').localeCompare(b.nama || '');
-    }
-
-    function renderStreakTracker(list) {
-      const container = document.getElementById('streak-container');
-      if (!container) return;
-
-      // Kira skor minggu ini daripada rekod secara lokal (bukan bergantung pada
-      // field streakHari dari server yang mungkin kosong). Murid yang langsung
-      // tidak hadir minggu ini dikecualikan. Asas senarai = globalMuridList
-      // (streakList dari server memang array kosong).
-      const skor = kiraSkorHadir(globalRekodList, { mingguIni: true });
-      const weeklyHeroes = (globalMuridList || [])
-        .map(m => {
-          const s = skor[String(m.id || '').trim().toUpperCase()] || { hadir: 0, tepat: 0, purata: null };
-          return { ...m, _h: s.hadir, _t: s.tepat, _p: s.purata };
-        })
-        .filter(m => m._h > 0);
-
-      if (weeklyHeroes.length === 0) {
-        container.innerHTML = `
-          <div class="col-span-full py-4 text-center text-slate-400 text-xs code-font">
-            <i class="fa-solid fa-info-circle mr-1"></i> Tiada penerima Penghargaan Mingguan buat masa ini.
-          </div>`;
-        return;
-      }
-
-      weeklyHeroes.sort((a, b) => {
-        if (b._h !== a._h) return b._h - a._h;
-        if (b._t !== a._t) return b._t - a._t;
-        if (a._p !== null && b._p !== null && a._p !== b._p) return a._p - b._p;
-        return (a.nama || '').localeCompare(b.nama || '');
-      });
-
-      container.innerHTML = '';
-
-      weeklyHeroes.forEach((m, index) => {
-        const hariHadir = m._h || 0;
-        const hariTepat = m._t || 0;
-        const isFullWeek = hariHadir >= 5;
-
-        let badgeColor = isFullWeek ? 'from-amber-500 to-orange-500' : 'from-emerald-500 to-teal-500';
-        let badgeTitle = isFullWeek ? '🏆 Bintang Mingguan (Hadir Penuh 5 Hari)' : '⭐ Istiqamah Minggu Ini';
-        let statusText = isFullWeek ? '5/5 Hari Hadir' : `${hariHadir}/5 Hari Hadir`;
-
-        let rankBadge = '';
-        if (index === 0) rankBadge = '<span class="text-xs font-bold text-amber-500 mr-2">🥇 #1</span>';
-        else if (index === 1) rankBadge = '<span class="text-xs font-bold text-slate-400 mr-2">🥈 #2</span>';
-        else if (index === 2) rankBadge = '<span class="text-xs font-bold text-amber-700 mr-2">🥉 #3</span>';
-        else rankBadge = `<span class="text-[10px] font-bold text-slate-400 code-font mr-2">#${index + 1}</span>`;
-
-        const userImg = (m.urlGambar && m.urlGambar !== '') 
-          ? m.urlGambar 
-          : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(m.id || m.nama)}`;
-
-        container.innerHTML += `
-          <div data-murid-id="${encodeURIComponent(m.id || '')}" onclick="showStudentProfile(decodeURIComponent(this.dataset.muridId))" class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 hover:border-cyan-500/50 transition-all cursor-pointer">
-            <div class="flex items-center gap-3 overflow-hidden min-w-0">
-              <img src="${escapeHtml(sanitizeUrl(userImg, m.id))}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-slate-200 dark:bg-slate-900 border-2 border-amber-400 ring-2 ring-amber-400/20 object-cover flex-shrink-0 shadow-sm" data-img-fallback="${IMG_FALLBACK}${encodeURIComponent(m.id || 'QTIBA')}">
-              <div class="truncate min-w-0">
-                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate tracking-wide">${escapeHtml(m.nama)}</h4>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 code-font font-semibold truncate">${escapeHtml(m.kelas)}</p>
-              </div>
-            </div>
-            <div class="text-right flex-shrink-0 ml-2 flex flex-col items-end gap-1">
-              <div class="flex items-center gap-1">
-                ${rankBadge}
-                <span class="text-[10px] sm:text-[11px] font-black text-white px-2.5 py-1 rounded-lg bg-gradient-to-r ${badgeColor} shadow-sm code-font whitespace-nowrap">
-                  ✨ ${statusText}
-                </span>
-              </div>
-              <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold whitespace-nowrap">${badgeTitle} · ${hariTepat} hari tepat waktu</p>
-            </div>
-          </div>
-        `;
-      });
-    }
+    let sudahDimuat = false;
 
     async function fetchLiveData() {
-      const todayTableBody = document.getElementById('today-table-body');
-      const heroContainer = document.getElementById('hero-students-container');
       const refreshIcon = document.getElementById('refresh-icon');
-
       if (refreshIcon) refreshIcon.classList.add('fa-spin');
 
       try {
         updateSyncStatus("Memuatkan Data...", "text-amber-500");
         // Skeleton hanya pada muat pertama sahaja; refresh seterusnya kekalkan nombor sedia ada.
-        if ((globalMuridList || []).length === 0) enableKpiSkeleton();
-        const response = await fetch(buildApiUrl({}));
+        if (!sudahDimuat) enableKpiSkeleton();
 
-        if (!response.ok) throw new Error("Gagal menyambung ke server Google");
-
+        // Jumlah sahaja. Data setiap murid tidak dihantar ke halaman awam.
+        const response = await fetch(buildApiUrl({ action: 'ringkasan' }));
         const data = await response.json();
+        if (!response.ok || data.status !== "Success") throw new Error(data.message || 'HTTP ' + response.status);
 
-        if (data.status === "Success") {
-          updateSyncStatus("Live Update", "text-emerald-500 dark:text-emerald-400");
+        sudahDimuat = true;
+        updateSyncStatus("Live Update", "text-emerald-500 dark:text-emerald-400");
+        const masaSekarang = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        setElementText('last-updated', `Masa: ${masaSekarang}`);
 
-          const masaSekarang = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          setElementText('last-updated', `Masa: ${masaSekarang}`);
-
-          globalMuridList = data.muridList || [];
-          globalRekodList = data.rekodList || data.logs || [];
-
-          setElementText('kpi-sasaran', data.totalSasaran || globalMuridList.length || 0);
-          setElementText('kpi-hari-ini', getLewatHariIniList().length);
-
-          let totalKesSum = 0;
-          let countBebasLewat = 0;
-          let countTakHadir = 0;
-
-          const scannedIdsToday = new Set();
-          getRekodUntukHari().forEach(r => { if (r.id) scannedIdsToday.add(r.id.trim().toUpperCase()); });
-
-          globalMuridList.forEach(m => {
-            if ((m.kiraan || 0) === 0) countBebasLewat++;
-          });
-
-          // Total kes: kira terus daripada rekod sheet (sama sumber dengan graf).
-          (globalRekodList || []).forEach(r => {
-            const st = String(r.status || 'LEWAT').trim().toUpperCase();
-            if (st === 'HADIR' || r.punca === 'Tepat Masa') return;
-            totalKesSum++;
-          });
-
-          // Fallback field server (waktu/lewat hari ini) hanya jika tiada rekod — sama seperti senarai bawah.
-          if (scannedIdsToday.size === 0) {
-            globalMuridList.forEach(m => {
-              if (m.lewatHariIni || (m.waktuHariIni && m.waktuHariIni.trim() !== '')) {
-                scannedIdsToday.add(m.id.trim().toUpperCase());
-              }
-            });
-          }
-
-          countTakHadir = globalMuridList.filter(m => !scannedIdsToday.has(m.id.trim().toUpperCase())).length;
-          // Hari cuti: tiada siapa "tak hadir" kerana tiada sesi imbasan.
-          if (isTarikhCuti(getTodayDateStr())) countTakHadir = 0;
-
-          setElementText('kpi-total-kes', totalKesSum);
-          setElementText('kpi-bebas-lewat', countBebasLewat);
-          setElementText('kpi-tak-hadir', countTakHadir);
-
-          // HERO DISIPLIN
-          if (heroContainer && globalMuridList.length > 0) {
-            const skor = kiraSkorHadir(globalRekodList);
-
-            // Ranking ikut disiplin: (1) bilangan hari hadir, (2) bilangan hari
-            // tepat waktu, (3) purata masa tiba terawal. Murid yang tidak pernah
-            // hadir langsung dikecualikan daripada top ranking.
-            const heroCandidates = globalMuridList
-              .filter(m => (skor[String(m.id).trim().toUpperCase()] || {}).hadir > 0)
-              .map(m => {
-                const s = skor[String(m.id).trim().toUpperCase()] || { hadir: 0, tepat: 0, purata: null };
-                return { m, s };
-              })
-              .sort((A, B) => bandingSkor(A.m, B.m, A.s, B.s));
-
-            const topHeroes = heroCandidates.slice(0, 4);
-
-            heroContainer.innerHTML = '';
-            topHeroes.forEach((it, idx) => {
-              const m = it.m;
-              const s = it.s;
-              const avatarUrl = (m.urlGambar && m.urlGambar !== "") 
-                ? m.urlGambar 
-                : `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(m.id || m.nama)}`;
-
-              const rankBadge = idx === 0 ? '🏆 #1 HERO' : `#${idx + 1} TOP`;
-              const rankColor = idx === 0 ? 'bg-amber-500 text-slate-950 font-black border-amber-300' : 'bg-emerald-500 text-white font-bold border-emerald-300';
-
-              heroContainer.innerHTML += `
-                <div data-murid-id="${encodeURIComponent(m.id || '')}" onclick="showStudentProfile(decodeURIComponent(this.dataset.muridId))" class="p-3 sm:p-4 rounded-2xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex flex-col items-center text-center shadow-sm hover:scale-[1.03] transition-transform cursor-pointer">
-                  <div class="relative mb-2">
-                    <img src="${escapeHtml(sanitizeUrl(avatarUrl, m.id))}" 
-                         alt="${escapeHtml(m.nama)}" 
-                         class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full bg-slate-200 dark:bg-slate-900 border-4 border-amber-400 ring-4 ring-amber-400/20 object-cover shadow-md"
-                         data-img-fallback="${IMG_FALLBACK}${encodeURIComponent(m.id || 'QTIBA')}">
-                    <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 text-[9px] sm:text-[10px] ${rankColor} border px-2 py-0.5 rounded-full code-font whitespace-nowrap shadow-md">${rankBadge}</span>
-                  </div>
-                  <h4 class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate w-full mt-2 tracking-wide">${escapeHtml(m.nama)}</h4>
-                  <p class="text-[11px] text-slate-500 dark:text-slate-400 code-font font-semibold truncate w-full">${escapeHtml(m.kelas)}</p>
-                  <p class="text-[10px] sm:text-[11px] text-emerald-600 dark:text-emerald-400 font-extrabold mt-1.5 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 whitespace-nowrap">
-                    <i class="fa-solid fa-shield-check mr-1"></i>${s.hadir} Hari Hadir · ${s.tepat} Tepat Waktu
-                  </p>
-                </div>`;
-            });
-          }
-
-          renderEarlyStudents(data.earlyList || globalRekodList);
-          renderAbsentStudents();
-          renderTodayTable();
-          renderStreakTracker(data.streakList || globalMuridList);
-          if (window.QTIBA_Splash) window.QTIBA_Splash.done();
-
-        } else {
-          updateSyncStatus("Ralat Google Sheets", "text-rose-500");
-        }
-
+        setElementText('kpi-sasaran', data.totalSasaran);
+        setElementText('kpi-hari-ini', data.lewatHariIni);
+        // Hari cuti: tiada siapa "tak hadir" kerana tiada sesi imbasan.
+        setElementText('kpi-tak-hadir', isTarikhCuti(getTodayDateStr()) ? 0 : data.takHadirHariIni);
+        setElementText('kpi-total-kes', data.jumlahKes);
+        setElementText('kpi-bebas-lewat', data.bebasLewat);
       } catch (error) {
         console.error("Q-TIBA Fetch Error:", error);
         updateSyncStatus("Gagal Menyambung Data", "text-rose-500");
+        // Jangan biarkan 0 kelihatan seperti angka sebenar.
+        if (!sudahDimuat) document.querySelectorAll('[data-countup]').forEach(el => { el.classList.remove('skeleton'); el.innerText = '-'; });
       } finally {
+        if (window.QTIBA_Splash) window.QTIBA_Splash.done();
         if (refreshIcon) refreshIcon.classList.remove('fa-spin');
       }
     }
@@ -1320,9 +497,8 @@
       updateCutiBanner();
       muatKonfigurasiCuti().then(() => {
         updateCutiBanner();
-        renderAbsentStudents();
+        fetchLiveData();
       });
-      fetchLiveData();
 
       // Kemaskini automatik setiap 60 saat (jimat kuota; hanya waktu sekolah)
       setInterval(() => {
