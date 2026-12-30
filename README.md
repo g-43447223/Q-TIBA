@@ -259,7 +259,7 @@ Pemimbas QR kini menyimpan senarai murid sebagai cache dalam peranti (`qtiba_mur
 
 - **PIN di-hash (SHA-256)** — PIN admin tidak disimpan dalam bentuk teks biasa dalam Google Sheet. PIN teks biasa lama akan di-naik taraf secara automatik pada log masuk pertama.
 - **Data murid perlu log masuk** — `/api/exec` tanpa `action` (nama, kelas, gambar, rekod) hanya dibalas kepada sesi staf. Portal Ibu Bapa guna `action=ringkasan`, yang memulangkan jumlah sahaja.
-- **Tukar kunci membunuh deployment lama** — setiap deployment lama di Cloudflare Pages kekal boleh dibuka di alamatnya sendiri dengan kod dan kunci lama. Selepas membaiki isu keselamatan, tukar `API_KEY` (Script Properties) dan `QTIBA_API_KEY` (Cloudflare), kemudian deploy semula.
+- **Tutup deployment lama** — setiap deployment lama di Cloudflare Pages kekal boleh dibuka di alamat hash-nya sendiri dengan kod lama. Selepas membaiki isu keselamatan: tukar `API_KEY` (Script Properties) dan `QTIBA_API_KEY` (Cloudflare), deploy semula, padam deployment lama, kemudian buka satu alamat hash lama dengan `/api/exec` untuk mengesahkan ia tidak lagi memulangkan data.
 - **API Key** — Setiap permintaan ke back end mesti membawa `apiKey`; permintaan tanpa key yang sah akan ditolak.
 - **Token sesi** — Tindakan sensitif (tukar PIN, daftar admin) memerlukan token sesi yang sah yang dikeluarkan semasa log masuk.
 - **Sanitasi input** — Nama/kelas/punca murid di-escape sebelum dipaparkan (elak XSS) dan sanitized sebelum eksport CSV (elak CSV injection).
